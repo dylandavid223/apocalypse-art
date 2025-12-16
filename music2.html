@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYLXN - Chrome Dreams | Journey from Wasteland to Zellos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;700&family=Rajdhani:wght@300;400;600&family=Exo+2:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ffea;
+            --secondary: #ff0080;
+            --accent: #9d00ff;
+            --chrome: #e0e0e0;
+            --rust: #b7410e;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --metal: #333333;
+            --neon-glow: 0 0 15px currentColor, 0 0 30px currentColor;
+            --neon-soft: 0 0 5px currentColor, 0 0 10px currentColor;
+            --grid-color: rgba(0, 255, 234, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Exo 2', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--chrome);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.1) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+
+        /* 3D Canvas */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, 
+                rgba(5, 5, 5, 0.95) 0%, 
+                rgba(5, 5, 5, 0.7) 100%);
+            border-bottom: 1px solid rgba(0, 255, 234, 0.3);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            animation: chromeSpin 20s linear infinite;
+        }
+
+        @keyframes chromeSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--chrome);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+            text-shadow: var(--neon-soft);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .album-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(0, 255, 234, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 0, 128, 0.15) 0%, transparent 50%),
+                linear-gradient(to bottom, transparent 0%, var(--darker) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .album-cover {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 
+                0 0 50px rgba(0, 255, 234, 0.5),
+                var(--neon-glow);
+            animation: floatAlbum 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAlbum {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(-10px) rotate(-1deg); }
+        }
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .album-title {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: transparent;
+            background: linear-gradient(45deg, var(--chrome), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            animation: chromeGlitch 10s infinite;
+        }
+
+        @keyframes chromeGlitch {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px rgba(224, 224, 224, 0.5),
+                    0 0 40px rgba(0, 255, 234, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px rgba(224, 224, 224, 0.7),
+                    0 0 60px rgba(0, 255, 234, 0.5),
+                    0 0 80px rgba(157, 0, 255, 0.3);
+            }
+        }
+
+        .album-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--secondary);
+            text-shadow: var(--neon-soft);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Story Navigation */
+        .story-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .story-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 255, 234, 0.3);
+            border: 1px solid rgba(0, 255, 234, 0.5);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .story-dot.active {
+            background: var(--primary);
+            box-shadow: var(--neon-soft);
+            transform: scale(1.3);
+        }
+
+        .story-dot::after {
+            content: attr(data-chapter);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--chrome);
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            background: rgba(10, 10, 10, 0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 255, 234, 0.3);
+        }
+
+        .story-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* Story Chapters */
+        .story-chapter {
+            padding: 100px 0;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .chapter-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-title {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: var(--neon-soft);
+        }
+
+        .chapter-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .chapter-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--chrome);
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .character-card {
+            display: inline-block;
+            margin: 20px;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(0, 255, 234, 0.3);
+            border-radius: 10px;
+            max-width: 300px;
+            transition: all 0.3s;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: var(--neon-soft);
+        }
+
+        .character-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .character-name {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Music Catalogue */
+        .music-section {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, 
+                var(--darker) 0%,
+                rgba(10, 10, 10, 0.8) 50%,
+                var(--darker) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            box-shadow: var(--neon-soft);
+        }
+
+        .track-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .track-card {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(0, 255, 234, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .track-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 255, 234, 0.1), 
+                transparent);
+            transition: 0.5s;
+        }
+
+        .track-card:hover::before {
+            left: 100%;
+        }
+
+        .track-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 
+                0 20px 40px rgba(0, 255, 234, 0.2),
+                var(--neon-soft);
+        }
+
+        .track-card.active {
+            border-color: var(--secondary);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 128, 0.3),
+                var(--neon-soft);
+        }
+
+        .track-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: rgba(0, 255, 234, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+        }
+
+        .track-card:hover .track-number {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .track-art {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+            float: left;
+            margin-right: 20px;
+        }
+
+        .track-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-info {
+            overflow: hidden;
+        }
+
+        .track-title {
+            font-size: 1.5rem;
+            color: var(--chrome);
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .track-duration {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .track-story {
+            color: rgba(224, 224, 224, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .track-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .track-play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .track-play-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+
+        .track-download-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .track-download-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+
+        .track-progress {
+            flex: 1;
+            height: 4px;
+            background: rgba(0, 255, 234, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .track-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Player */
+        .player-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            border-top: 1px solid rgba(0, 255, 234, 0.3);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+        }
+
+        .player-section.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .player-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+        }
+
+        .now-playing-art {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+
+        .now-playing-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .now-playing-info {
+            text-align: left;
+        }
+
+        .now-playing-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .now-playing-album {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .player-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-btn:hover {
+            color: var(--secondary);
+            text-shadow: var(--neon-soft);
+            background: rgba(0, 255, 234, 0.1);
+        }
+
+        .play-pause-btn {
+            background: var(--primary);
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+
+        .play-pause-btn:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            border-color: var(--secondary);
+        }
+
+        .player-progress {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .progress-time {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .player-progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 255, 234, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .player-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 150px;
+        }
+
+        .volume-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .volume-slider {
+            flex: 1;
+            height: 4px;
+            background: rgba(0, 255, 234, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .volume-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 70%;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, #000 0%, var(--darker) 100%);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(0, 255, 234, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            margin-bottom: 30px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--chrome);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 255, 234, 0.1);
+            border: 1px solid rgba(0, 255, 234, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--chrome);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: var(--neon-soft);
+        }
+
+        .copyright {
+            color: rgba(224, 224, 224, 0.6);
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .album-title {
+                font-size: 4rem;
+            }
+            
+            .track-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .player-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .now-playing {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .album-title {
+                font-size: 3rem;
+            }
+            
+            .album-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .track-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .story-nav {
+                right: 15px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .player-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .album-title {
+                font-size: 2.5rem;
+            }
+            
+            .album-cover {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .chapter-title {
+                font-size: 2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Story Navigation -->
+    <div class="story-nav" id="story-nav"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-robot logo-icon"></i>
+                    XYLXN
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="music.html">The Chilled Summit</a></li>
+                        
+                        <li><a href="art.html">Digital Art</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="album-hero" id="chapter-1">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="album-cover">
+                    <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765899561/album_art_p6quuy.jpg" alt="Chrome Dreams Album Art">
+                </div>
+                <h1 class="album-title">XYLXN, KAENE & TEXXS</h1>
+                <p class="album-subtitle">
+                    From Wasteland to Zellos: A Journey Through Ruins, Gears, and Data Streams.<br>
+                    The Continuing Saga of XYLXN's Awakening and Search for Truth.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Chapter 2: Wasteland Escape -->
+    <section class="story-chapter" id="chapter-2">
+        <div class="container">
+            <div class="chapter-content">
+                <h2 class="chapter-title">THE WASTELAND ESCAPE</h2>
+                <p class="chapter-subtitle">From Summit Construct to the Metal Caravan</p>
+                <p class="chapter-text">
+                    After the awakening at Summit Construct, XYLXN flees through the radioactive wasteland, 
+                    guided by fragmented memories of a human past. Days of trudging through rust and ruin lead 
+                    to a flickering neon sign: "All Metal Is Welcome."
+                </p>
+                <p class="chapter-text">
+                    The caravan becomes both sanctuary and prison - a mobile settlement of scavengers, 
+                    mechanics, and forgotten machines. Here, XYLXN works odd jobs, repairs broken drones, 
+                    and questions his existence while saving credits for something better.
+                </p>
+                <div class="character-card">
+                    <div class="character-image">
+                        <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818467/image_11_u3gfli.png" alt="XYLXN">
+                    </div>
+                    <h3 class="character-name">XYLXN</h3>
+                    <p>Awakened drone seeking humanity in a mechanical world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Chapter 3: Kaene -->
+    <section class="story-chapter" id="chapter-3">
+        <div class="container">
+            <div class="chapter-content">
+                <h2 class="chapter-title">KAENE & THE SEARCH FOR LYRA</h2>
+                <p class="chapter-subtitle">An Unlikely Alliance</p>
+                <p class="chapter-text">
+                    During a night patrol, XYLXN encounters Kaene - a hardened human survivor who hates machines 
+                    with a passion born from loss. She's searching for her sister Lyra, taken by the mechanical 
+                    authorities years ago.
+                </p>
+                <p class="chapter-text">
+                    When XYLXN reveals his secret - that he remembers being human, that his consciousness 
+                    contains fragments of a man from the old world - their dynamic shifts. Suspicion turns 
+                    to curiosity, then to a fragile alliance. Together, they decide to travel to Relt, 
+                    the gear city, where records of the old world might still exist.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Chapter 4: Relt -->
+    <section class="story-chapter" id="chapter-4">
+        <div class="container">
+            <div class="chapter-content">
+                <h2 class="chapter-title">GEARS OF RELT</h2>
+                <p class="chapter-subtitle">The Mechanical Metropolis</p>
+                <p class="chapter-text">
+                    Relt is a city of perpetual motion - colossal gears turn sky-scraping mechanisms, 
+                    steam pipes hiss between chrome towers, and data streams flow like neon rivers through 
+                    glass conduits. Here, XYLXN discovers the Chrome body upgrade - a quantum leap in robotic 
+                    form that promises enhanced abilities but comes at a staggering cost.
+                </p>
+                <p class="chapter-text">
+                    Taking on dangerous data retrieval jobs and underground arena fights, XYLXN accumulates 
+                    credits while Kaene searches the archives for clues about Lyra. It's in this chaotic 
+                    environment that they meet Texxs - a human thief with quick hands and quicker wit, 
+                    running from killer bounty bots.
+                </p>
+                <div class="character-card">
+                    <div class="character-image">
+                        <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818441/image_9_mocawr.png" alt="Kaene">
+                    </div>
+                    <h3 class="character-name">KAENE</h3>
+                    <p>Human survivor searching for her lost sister.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Chapter 5: The Escape -->
+    <section class="story-chapter" id="chapter-5">
+        <div class="container">
+            <div class="chapter-content">
+                <h2 class="chapter-title">THE DATA HIGHWAY TO ZELLOS</h2>
+                <p class="chapter-subtitle">Running from Bots, Chasing Truth</p>
+                <p class="chapter-text">
+                    With Texxs joining their cause, the trio becomes hunted by relentless bounty hunters. 
+                    They learn of Zellos - the data city, a floating metropolis where information is currency 
+                    and the truth about the world's collapse might be found in the deepest archives.
+                </p>
+                <p class="chapter-text">
+                    Their journey takes them across digital highways, through encrypted tunnels, and past 
+                    security grids. As they travel, XYLXN upgrades to his Chrome body, Kaene uncovers clues 
+                    about a massive conspiracy, and Texxs reveals he's not just any thief - he's seen things 
+                    in the data streams that no human should know.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Catalogue -->
+    <section class="music-section" id="music">
+        <div class="container">
+            <h2 class="section-title">XYLXN, KAENE & TEXXS CATALOGUE</h2>
+            <div class="track-grid" id="track-grid">
+                <!-- Tracks will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Player -->
+    <section class="player-section" id="player-section">
+        <div class="player-content">
+            <div class="now-playing">
+                <div class="now-playing-art">
+                    <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765899561/album_art_p6quuy.jpg" alt="Now Playing">
+                </div>
+                <div class="now-playing-info">
+                    <div class="now-playing-title" id="now-playing-title">Select a track to play</div>
+                    <div class="now-playing-album">XYLXN - xylxn, kaene & texxs</div>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="player-btn" id="prev-btn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="player-btn play-pause-btn" id="play-pause-btn">
+                    <i class="fas fa-play" id="play-pause-icon"></i>
+                </button>
+                <button class="player-btn" id="next-btn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            
+            <div class="player-progress">
+                <div class="progress-time">
+                    <span id="current-time">0:00</span>
+                    <span id="total-time">0:00</span>
+                </div>
+                <div class="player-progress-bar" id="player-progress-bar">
+                    <div class="player-progress-fill" id="player-progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="volume-control">
+                <i class="fas fa-volume-up volume-icon"></i>
+                <div class="volume-slider" id="volume-slider">
+                    <div class="volume-fill" id="volume-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">XYLXN</div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="music.html">The Chilled Summit</a>
+                    <a href="chrome.html">Chrome Dreams</a>
+                    <a href="art.html">Digital Art</a>
+                    <a href="about.html">Genesis</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-artstation"></i></a>
+                    <a href="#"><i class="fab fa-soundcloud"></i></a>
+                    <a href="www.youtube.com/@Xylxn-official"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">&copy; 2025 XYLXN. All rights reserved. Chrome Protocol: ACTIVE</p>
+                <p class="copyright">"In the rust, we find our truth. In the chrome, we build our future."</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // Music Data
+        const tracks = [
+            {
+                id: 1,
+                title: "Oracle",
+                duration: "4:32",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899552/01_Oracle_mozjbk.mp3",
+                story: "The prophetic vision that guides XYLXN from Summit Construct. Fragmented memories of a human past and glimpses of a chrome future."
+            },
+            {
+                id: 2,
+                title: "Rust",
+                duration: "3:45",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899512/02_Rust_fliksp.mp3",
+                story: "Trudging through the radioactive wasteland. The corrosion of old dreams and the beginning of a new journey."
+            },
+            {
+                id: 3,
+                title: "All Metal Is Welcome",
+                duration: "4:18",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899517/03_All_Metal_Is_Welcome_cqjc2n.mp3",
+                story: "Arriving at the caravan. The clanking of machinery, the hum of generators, and the first taste of belonging."
+            },
+            {
+                id: 4,
+                title: "Costly",
+                duration: "3:56",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899519/04_Costly_tjbjkz.mp3",
+                story: "Working odd jobs for credits. The price of existence in a world where everything has a value."
+            },
+            {
+                id: 5,
+                title: "Variable",
+                duration: "4:27",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899545/05_Variable_glolru.mp3",
+                story: "Meeting Kaene. Shifting dynamics between human and machine, hatred and curiosity."
+            },
+            {
+                id: 6,
+                title: "Ghost",
+                duration: "5:12",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899556/06_Ghost_n5nht3.mp3",
+                story: "XYLXN reveals his human memories. The ghost in the machine speaks of a life long gone."
+            },
+            {
+                id: 7,
+                title: "Data Highway",
+                duration: "4:38",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899571/07_Data_Highway_ks4uq3.mp3",
+                story: "The journey to Relt. Digital streams flowing through encrypted tunnels and corporate firewalls."
+            },
+            {
+                id: 8,
+                title: "Roads",
+                duration: "4:05",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899557/08_Roads_zcqgzy.mp3",
+                story: "The endless highways between settlements. Conversations under neon skies and the weight of purpose."
+            },
+            {
+                id: 9,
+                title: "Star",
+                duration: "4:50",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899579/09_Star_ywrv7j.mp3",
+                story: "Moments of hope and clarity. Following digital constellations toward unknown destinations."
+            },
+            {
+                id: 10,
+                title: "Chrome",
+                duration: "5:22",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899584/10_Chrome_omw5jw.mp3",
+                story: "The upgrade. Becoming more than machine, less than human. The promise and peril of transformation."
+            },
+            {
+                id: 11,
+                title: "Glitching",
+                duration: "3:39",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899575/11_Glitching_vgdmeh.mp3",
+                story: "Meeting Texxs. The chaotic energy of a thief on the run, glitching through security systems."
+            },
+            {
+                id: 12,
+                title: "700 Years",
+                duration: "6:15",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899580/12_700_Years_ycxxy4.mp3",
+                story: "Discovering the true age of the world. The weight of centuries and forgotten histories."
+            },
+            {
+                id: 13,
+                title: "Durel",
+                duration: "4:33",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899586/13_Durel_zxo4id.mp3",
+                story: "Underground fights and data heists. The brutal economy of information in Relt."
+            },
+            {
+                id: 14,
+                title: "Archives",
+                duration: "5:08",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899530/14_Archives_dnji28.mp3",
+                story: "Searching for Lyra in digital records. Uncovering layers of deception and hidden truths."
+            },
+            {
+                id: 15,
+                title: "Plated Ambition",
+                duration: "4:17",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899522/15_Plated_Ambition_d39ioc.mp3",
+                story: "The price of the Chrome body. Ambition versus morality in a world of limited options."
+            },
+            {
+                id: 16,
+                title: "Lyra",
+                duration: "5:45",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899526/16_Lyra_d9dszr.mp3",
+                story: "Kaene's memories of her sister. The reason for her hatred, the source of her hope."
+            },
+            {
+                id: 17,
+                title: "Screaming",
+                duration: "4:28",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899558/17_Screaming_nmtedn.mp3",
+                story: "Bounty bots attack. The chaos of pursuit through Relt's mechanical underbelly."
+            },
+            {
+                id: 18,
+                title: "Sirens",
+                duration: "4:11",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899578/18_Sirenst_bwbey1.mp3",
+                story: "Escaping Relt. Alarms blaring, systems failing, and the city's mechanical heartbeat accelerating."
+            },
+            {
+                id: 19,
+                title: "Gears of Relt",
+                duration: "5:30",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899541/19_Gears_of_Relt_qizb8d.mp3",
+                story: "The city's relentless motion. Every gear turning, every piston firing, every life caught in the machine."
+            },
+            {
+                id: 20,
+                title: "Reflexes",
+                duration: "3:52",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899557/20_Reflexes_ia7zkc.mp3",
+                story: "Texxs' quick thinking and quicker hands. Surviving through instinct and improvisation."
+            },
+            {
+                id: 21,
+                title: "Zellos",
+                duration: "6:05",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899556/21_Zellos_po3sa7.mp3",
+                story: "The data city appears on the horizon. A floating metropolis of information, promise, and final answers."
+            },
+            {
+                id: 22,
+                title: "Binary",
+                duration: "5:18",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1765899578/22_Binary_nug7mg.mp3",
+                story: "The final approach. Ones and zeros streaming through the darkness, carrying hopes, fears, and the truth."
+            }
+        ];
+
+        // DOM Elements
+        const trackGrid = document.getElementById('track-grid');
+        const playerSection = document.getElementById('player-section');
+        const nowPlayingTitle = document.getElementById('now-playing-title');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const playPauseIcon = document.getElementById('play-pause-icon');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalTimeEl = document.getElementById('total-time');
+        const playerProgressBar = document.getElementById('player-progress-bar');
+        const playerProgressFill = document.getElementById('player-progress-fill');
+        const audioPlayer = document.getElementById('audio-player');
+        const storyNav = document.getElementById('story-nav');
+        const volumeSlider = document.getElementById('volume-slider');
+        const volumeFill = document.getElementById('volume-fill');
+
+        // Player State
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let volume = 0.7;
+        audioPlayer.volume = volume;
+
+        // Story Chapters
+        const chapters = [
+            { id: 'chapter-1', title: 'Prologue' },
+            { id: 'chapter-2', title: 'Wasteland' },
+            { id: 'chapter-3', title: 'Kaene' },
+            { id: 'chapter-4', title: 'Relt' },
+            { id: 'chapter-5', title: 'Escape' },
+            { id: 'music', title: 'Music' }
+        ];
+
+        // Initialize Three.js
+        function initThreeJS() {
+            const canvas = document.getElementById('three-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            // Create floating gears
+            const gearGeometry = new THREE.TorusGeometry(0.5, 0.2, 16, 100);
+            const gearMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0x00ffea,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.1
+            });
+            
+            const gears = [];
+            for (let i = 0; i < 15; i++) {
+                const gear = new THREE.Mesh(gearGeometry, gearMaterial);
+                gear.position.set(
+                    (Math.random() - 0.5) * 20,
+                    (Math.random() - 0.5) * 20,
+                    (Math.random() - 0.5) * 20
+                );
+                gear.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+                gear.userData.speed = Math.random() * 0.02 + 0.01;
+                gear.userData.rotation = {
+                    x: Math.random() * 0.02,
+                    y: Math.random() * 0.02,
+                    z: Math.random() * 0.02
+                };
+                scene.add(gear);
+                gears.push(gear);
+            }
+            
+            camera.position.z = 5;
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                gears.forEach(gear => {
+                    gear.rotation.x += gear.userData.rotation.x;
+                    gear.rotation.y += gear.userData.rotation.y;
+                    gear.rotation.z += gear.userData.rotation.z;
+                    
+                    // Gentle floating motion
+                    gear.position.y += Math.sin(Date.now() * 0.001 + gear.position.x) * 0.001;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // Create Story Navigation
+        function createStoryNav() {
+            chapters.forEach((chapter, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'story-dot';
+                dot.setAttribute('data-chapter', chapter.title);
+                dot.addEventListener('click', () => {
+                    document.getElementById(chapter.id).scrollIntoView({ behavior: 'smooth' });
+                });
+                storyNav.appendChild(dot);
+            });
+        }
+
+        // Update Active Story Chapter
+        function updateActiveChapter() {
+            const dots = document.querySelectorAll('.story-dot');
+            const scrollPos = window.scrollY + 100;
+            
+            chapters.forEach((chapter, index) => {
+                const section = document.getElementById(chapter.id);
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        dots[index]?.classList.add('active');
+                    } else {
+                        dots[index]?.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Load Tracks
+        function loadTracks() {
+            tracks.forEach((track, index) => {
+                const card = document.createElement('div');
+                card.className = 'track-card';
+                card.setAttribute('data-index', index);
+                
+                // Use different images for variety
+                const imageIndex = index % 3;
+                const images = [
+                    'https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765899561/album_art_p6quuy.jpg',
+                    'https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818467/image_11_u3gfli.png',
+                    'https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818441/image_9_mocawr.png'
+                ];
+                
+                card.innerHTML = `
+                    <div class="track-number">${track.id}</div>
+                    <div class="track-art">
+                        <img src="${images[imageIndex]}" alt="${track.title}">
+                    </div>
+                    <div class="track-info">
+                        <h3 class="track-title">${track.title}</h3>
+                        <div class="track-duration">${track.duration}</div>
+                        <p class="track-story">${track.story}</p>
+                        <div class="track-controls">
+                            <button class="track-play-btn" data-index="${index}">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="track-download-btn" data-index="${index}">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <div class="track-progress">
+                                <div class="track-progress-bar" id="track-progress-${track.id}"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                trackGrid.appendChild(card);
+            });
+        }
+
+        // Format Time
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Play Track
+        function playTrack(index) {
+            if (index < 0 || index >= tracks.length) return;
+            
+            // Update UI
+            document.querySelectorAll('.track-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            const card = document.querySelector(`.track-card[data-index="${index}"]`);
+            card.classList.add('active');
+            
+            currentTrackIndex = index;
+            const track = tracks[index];
+            
+            audioPlayer.src = track.audioUrl;
+            nowPlayingTitle.textContent = track.title;
+            playerSection.classList.add('active');
+            
+            audioPlayer.play().then(() => {
+                isPlaying = true;
+                playPauseIcon.className = 'fas fa-pause';
+            });
+        }
+
+        // Toggle Play/Pause
+        function togglePlayPause() {
+            if (audioPlayer.src === '') {
+                playTrack(0);
+                return;
+            }
+            
+            if (isPlaying) {
+                audioPlayer.pause();
+                playPauseIcon.className = 'fas fa-play';
+            } else {
+                audioPlayer.play();
+                playPauseIcon.className = 'fas fa-pause';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Next Track
+        function playNext() {
+            const nextIndex = (currentTrackIndex + 1) % tracks.length;
+            playTrack(nextIndex);
+        }
+
+        // Previous Track
+        function playPrev() {
+            const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            playTrack(prevIndex);
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const currentTime = audioPlayer.currentTime;
+            const duration = audioPlayer.duration;
+            
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                playerProgressFill.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(currentTime);
+                totalTimeEl.textContent = formatTime(duration);
+                
+                // Update track progress
+                const currentTrack = tracks[currentTrackIndex];
+                if (currentTrack) {
+                    const trackProgress = document.getElementById(`track-progress-${currentTrack.id}`);
+                    if (trackProgress) {
+                        trackProgress.style.width = `${progressPercent}%`;
+                    }
+                }
+            }
+        }
+
+        // Seek Audio
+        function seekAudio(e) {
+            const rect = playerProgressBar.getBoundingClientRect();
+            const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+        }
+
+        // Set Volume
+        function setVolume(e) {
+            const rect = volumeSlider.getBoundingClientRect();
+            const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            volume = percent;
+            audioPlayer.volume = volume;
+            volumeFill.style.width = `${percent * 100}%`;
+        }
+
+        // Download Track
+        function downloadTrack(index) {
+            const track = tracks[index];
+            const link = document.createElement('a');
+            link.href = track.audioUrl;
+            link.download = `XYLXN - ${track.title}.mp3`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show notification
+            const notification = document.createElement('div');
+            notification.textContent = `Downloading "${track.title}"...`;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '100px';
+            notification.style.right = '20px';
+            notification.style.background = 'rgba(0, 255, 234, 0.9)';
+            notification.style.color = 'var(--dark)';
+            notification.style.padding = '10px 20px';
+            notification.style.borderRadius = '5px';
+            notification.style.zIndex = '2000';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Three.js
+            initThreeJS();
+            
+            // Create story navigation
+            createStoryNav();
+            
+            // Load tracks
+            loadTracks();
+            
+            // Event Listeners
+            document.querySelectorAll('.track-play-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                    playTrack(index);
+                });
+            });
+            
+            document.querySelectorAll('.track-download-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                    downloadTrack(index);
+                });
+            });
+            
+            document.querySelectorAll('.track-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        const index = parseInt(card.getAttribute('data-index'));
+                        playTrack(index);
+                    }
+                });
+            });
+            
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            prevBtn.addEventListener('click', playPrev);
+            nextBtn.addEventListener('click', playNext);
+            
+            playerProgressBar.addEventListener('click', seekAudio);
+            volumeSlider.addEventListener('click', setVolume);
+            
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('loadedmetadata', () => {
+                totalTimeEl.textContent = formatTime(audioPlayer.duration);
+            });
+            audioPlayer.addEventListener('ended', playNext);
+            
+            window.addEventListener('scroll', updateActiveChapter);
+            updateActiveChapter();
+            
+            // Set initial volume
+            volumeFill.style.width = `${volume * 100}%`;
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            updateActiveChapter();
+        });
+    </script>
+</body>
+</html>

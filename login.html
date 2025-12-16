@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Apocalypse & Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a0a16;
+            --secondary: #0f1123;
+            --accent: #e94560;
+            --accent-glow: rgba(233, 69, 96, 0.4);
+            --neon-blue: #0ff0fc;
+            --neon-purple: #bc13fe;
+            --light: #f1f1f1;
+            --gray: #8a8a8a;
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--light);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-blue), transparent);
+            opacity: 0.3;
+        }
+
+        /* Glitch effect container */
+        .glitch-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* Main container */
+        .login-container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            height: 700px;
+            background-color: rgba(15, 17, 35, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Left side - Visual effects */
+        .visual-side {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo:after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-blue);
+            border-radius: 50%;
+            top: -5px;
+            right: -15px;
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        /* Animated orbs */
+        .orb-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+        }
+
+        .orb-1 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--neon-purple), transparent);
+            top: 50px;
+            left: 50px;
+            animation: float-orb 15s infinite linear;
+        }
+
+        .orb-2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--neon-blue), transparent);
+            top: 100px;
+            left: 100px;
+            animation: float-orb 12s infinite linear reverse;
+        }
+
+        .orb-3 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--accent), transparent);
+            top: 150px;
+            left: 50px;
+            animation: float-orb 10s infinite linear;
+        }
+
+        @keyframes float-orb {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(90deg); }
+            50% { transform: translate(0, -40px) rotate(180deg); }
+            75% { transform: translate(-20px, -20px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Audio visualization bars */
+        .audio-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 100px;
+            margin-top: 30px;
+            gap: 5px;
+        }
+
+        .bar {
+            width: 8px;
+            background: linear-gradient(to top, var(--accent), var(--neon-purple));
+            border-radius: 4px 4px 0 0;
+            animation: audio-wave 1.5s infinite ease-in-out;
+        }
+
+        .bar:nth-child(1) { height: 20px; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 40px; animation-delay: 0.2s; }
+        .bar:nth-child(3) { height: 60px; animation-delay: 0.3s; }
+        .bar:nth-child(4) { height: 80px; animation-delay: 0.4s; }
+        .bar:nth-child(5) { height: 100px; animation-delay: 0.5s; }
+        .bar:nth-child(6) { height: 80px; animation-delay: 0.6s; }
+        .bar:nth-child(7) { height: 60px; animation-delay: 0.7s; }
+        .bar:nth-child(8) { height: 40px; animation-delay: 0.8s; }
+        .bar:nth-child(9) { height: 20px; animation-delay: 0.9s; }
+
+        @keyframes audio-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.3); }
+        }
+
+        /* Right side - Login form */
+        .form-side {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff 30%, var(--accent) 70%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 20px;
+            top: 45px;
+            color: var(--gray);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(45deg, var(--accent), var(--neon-purple));
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--gray);
+        }
+
+        .divider:before, .divider:after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .social-btn:hover:before {
+            left: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            background-color: rgba(233, 69, 96, 0.2);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+        }
+
+        .signup-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Glitch effect */
+        .glitch-text {
+            position: relative;
+            color: white;
+        }
+
+        .glitch-text:before, .glitch-text:after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text:before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-blue);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+            clip-path: inset(0 0 0 0);
+        }
+
+        .glitch-text:after {
+            left: -2px;
+            text-shadow: -2px 0 var(--accent);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+            clip-path: inset(0 0 0 0);
+        }
+
+        @keyframes glitch-anim {
+            0% { clip-path: inset(31% 0 6% 0); }
+            5% { clip-path: inset(12% 0 24% 0); }
+            10% { clip-path: inset(85% 0 23% 0); }
+            15% { clip-path: inset(27% 0 3% 0); }
+            20% { clip-path: inset(64% 0 2% 0); }
+            25% { clip-path: inset(61% 0 15% 0); }
+            30% { clip-path: inset(99% 0 26% 0); }
+            35% { clip-path: inset(34% 0 15% 0); }
+            40% { clip-path: inset(98% 0 29% 0); }
+            45% { clip-path: inset(43% 0 6% 0); }
+            50% { clip-path: inset(22% 0 17% 0); }
+            55% { clip-path: inset(67% 0 15% 0); }
+            60% { clip-path: inset(86% 0 6% 0); }
+            65% { clip-path: inset(54% 0 35% 0); }
+            70% { clip-path: inset(12% 0 1% 0); }
+            75% { clip-path: inset(15% 0 25% 0); }
+            80% { clip-path: inset(34% 0 22% 0); }
+            85% { clip-path: inset(89% 0 4% 0); }
+            90% { clip-path: inset(72% 0 2% 0); }
+            95% { clip-path: inset(51% 0 47% 0); }
+            100% { clip-path: inset(33% 0 42% 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip-path: inset(29% 0 69% 0); }
+            5% { clip-path: inset(32% 0 45% 0); }
+            10% { clip-path: inset(95% 0 9% 0); }
+            15% { clip-path: inset(13% 0 54% 0); }
+            20% { clip-path: inset(54% 0 20% 0); }
+            25% { clip-path: inset(72% 0 53% 0); }
+            30% { clip-path: inset(12% 0 35% 0); }
+            35% { clip-path: inset(82% 0 51% 0); }
+            40% { clip-path: inset(71% 0 75% 0); }
+            45% { clip-path: inset(32% 0 29% 0); }
+            50% { clip-path: inset(55% 0 77% 0); }
+            55% { clip-path: inset(72% 0 31% 0); }
+            60% { clip-path: inset(62% 0 51% 0); }
+            65% { clip-path: inset(36% 0 63% 0); }
+            70% { clip-path: inset(67% 0 22% 0); }
+            75% { clip-path: inset(82% 0 15% 0); }
+            80% { clip-path: inset(84% 0 22% 0); }
+            85% { clip-path: inset(85% 0 45% 0); }
+            90% { clip-path: inset(52% 0 15% 0); }
+            95% { clip-path: inset(18% 0 22% 0); }
+            100% { clip-path: inset(53% 0 18% 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .login-container {
+                flex-direction: column;
+                height: auto;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .visual-side, .form-side {
+                flex: none;
+                width: 100%;
+            }
+            
+            .visual-side {
+                padding: 30px;
+            }
+            
+            .form-side {
+                padding: 40px;
+            }
+            
+            .orb-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .orb-1 {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .orb-2 {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .orb-3 {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                width: 95%;
+            }
+            
+            .form-side {
+                padding: 30px;
+            }
+            
+            .form-header h1 {
+                font-size: 2rem;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Main Container -->
+    <div class="login-container">
+        <!-- Left Visual Side -->
+        <div class="visual-side">
+            <div class="logo glitch-text" data-text="APOCALYPSE&ART">APOCALYPSE<span>&</span>ART</div>
+            <p class="tagline">Where creativity meets technology in a digital symphony</p>
+            
+            <div class="orb-container">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+            
+            <div class="audio-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            
+            <p class="tagline" style="margin-top: 40px;">Access your creative workspace</p>
+        </div>
+        
+        <!-- Right Form Side -->
+        <div class="form-side">
+            <div class="form-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your projects and creative tools</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="artist@apocalypseandart.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn">Login to Dashboard</button>
+                
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-spotify"></i>
+                    </a>
+                </div>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="signup.html">Create one now</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 5 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * 5;
+            particle.style.animation = `float-orb ${duration}s ease-in-out infinite`;
+            particle.style.animationDelay = `${delay}s`;
+            
+            const colors = ['#e94560', '#0ff0fc', '#bc13fe'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Audio bars animation
+        const bars = document.querySelectorAll('.bar');
+        setInterval(() => {
+            bars.forEach(bar => {
+                const randomHeight = Math.floor(Math.random() * 100) + 10;
+                bar.style.height = `${randomHeight}px`;
+            });
+        }, 300);
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login process
+            const btn = this.querySelector('.btn');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Authenticating...';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // In a real app, you would check credentials and redirect
+                console.log('Login attempt with:', {email, password});
+                
+                // For demo purposes, simulate successful login
+                btn.innerHTML = '<i class="fas fa-check"></i> Success! Redirecting...';
+                btn.style.background = 'linear-gradient(45deg, #2ecc71, #27ae60)';
+                
+                setTimeout(() => {
+                    // Redirect to dashboard (change this to your actual dashboard URL)
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+                
+            }, 2000);
+        });
+
+        // Glitch effect
+        const glitchText = document.querySelector('.glitch-text');
+        setInterval(() => {
+            glitchText.classList.remove('glitch-text');
+            void glitchText.offsetWidth;
+            glitchText.classList.add('glitch-text');
+        }, 7000);
+
+        // Input focus effects
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-5px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Toggle password visibility
+        const passwordInput = document.getElementById('password');
+        const lockIcon = passwordInput.nextElementSibling;
+        
+        lockIcon.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                this.classList.remove('fa-lock');
+                this.classList.add('fa-unlock');
+            } else {
+                passwordInput.type = 'password';
+                this.classList.remove('fa-unlock');
+                this.classList.add('fa-lock');
+            }
+            
+        
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYLXN - Apocalyptic Digital Art | Neo-Ruin Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff3e3e;
+            --secondary: #00ffea;
+            --accent: #ffd700;
+            --dark: #0a0a0a;
+            --light: #e8e8e8;
+            --gray: #333333;
+            --neon-glow: 0 0 10px currentColor, 0 0 20px currentColor;
+            --grid-color: rgba(255, 62, 62, 0.1);
+            --ruin-color: rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Orbitron', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 100px 100px;
+            background-attachment: fixed;
+            perspective: 1000px;
+        }
+
+        /* 3D Background Effects */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-ruins {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 62, 62, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: rotateSlow 60s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 100%);
+            border-bottom: 1px solid rgba(255, 62, 62, 0.3);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+            text-shadow: var(--neon-glow);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 62, 62, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 255, 234, 0.1) 0%, transparent 50%),
+                linear-gradient(to bottom, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-shadow: 
+                0 0 20px rgba(255, 62, 62, 0.8),
+                0 0 40px rgba(255, 62, 62, 0.6),
+                0 0 60px rgba(255, 62, 62, 0.4);
+            animation: glitch 5s infinite;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 5px;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--secondary);
+            text-shadow: 0 0 15px rgba(0, 255, 234, 0.7);
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .cta-btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid;
+            background: transparent;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn.primary {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .cta-btn.primary:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        .cta-btn.secondary {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 1) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+            color: var(--accent);
+            text-shadow: var(--neon-glow);
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* 3D Gallery Grid */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 20px;
+            perspective: 1500px;
+        }
+
+        .art-card {
+            position: relative;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 62, 62, 0.1);
+        }
+
+        .art-card:hover {
+            transform: translateY(-20px) rotateX(5deg) scale(1.05);
+            box-shadow: 
+                0 30px 60px rgba(255, 62, 62, 0.4),
+                0 0 30px rgba(255, 62, 62, 0.3),
+                inset 0 0 0 1px rgba(255, 62, 62, 0.2);
+        }
+
+        .art-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(255, 62, 62, 0.1) 0%,
+                rgba(0, 255, 234, 0.05) 50%,
+                rgba(255, 215, 0, 0.05) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .art-card:hover::before {
+            opacity: 1;
+        }
+
+        .art-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .art-card:hover .art-image {
+            transform: scale(1.1);
+        }
+
+        .art-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            transform: translateY(100px);
+            transition: all 0.4s;
+            z-index: 2;
+        }
+
+        .art-card:hover .art-overlay {
+            transform: translateY(0);
+        }
+
+        .art-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .art-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            --webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .art-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .art-tag {
+            padding: 5px 12px;
+            background: rgba(255, 62, 62, 0.2);
+            border: 1px solid rgba(255, 62, 62, 0.4);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+
+        .art-tag:hover {
+            background: rgba(255, 62, 62, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Interactive Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Art Modal */
+        .art-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .art-modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 
+                0 0 50px rgba(255, 62, 62, 0.5),
+                var(--neon-glow);
+            animation: modalScaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalScaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 70vh;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .modal-info {
+            padding: 30px;
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .modal-desc {
+            color: var(--light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 62, 62, 0.2);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: rotate(90deg);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 100px 0;
+            background: linear-gradient(45deg, 
+                rgba(255, 62, 62, 0.05) 0%,
+                rgba(10, 10, 10, 1) 50%,
+                rgba(0, 255, 234, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .story-card {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(255, 62, 62, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .story-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 62, 62, 0.2);
+            border-color: rgba(255, 62, 62, 0.4);
+        }
+
+        .story-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: var(--neon-glow);
+        }
+
+        .story-title {
+            font-size: 1.5rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .story-text {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, #000 0%, var(--dark) 100%);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 62, 62, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            margin-bottom: 30px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 62, 62, 0.1);
+            border: 1px solid rgba(255, 62, 62, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform-origin: 0%;
+            z-index: 1001;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+            
+            .art-card {
+                height: 350px;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .art-overlay {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+            }
+            
+            .modal-image {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="floating-ruins"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Art Modal -->
+    <div class="art-modal" id="art-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <img class="modal-image" id="modal-image" src="" alt="Artwork">
+            <div class="modal-info">
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-desc" id="modal-desc"></p>
+                <div class="art-tags" id="modal-tags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-skull-crossbones logo-icon"></i>
+                    XYLXN
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="music.html">Music</a></li>
+                        <li><a href="art.html" class="active">Digital Art</a></li>
+                        <li><a href="about.html">Apocalypse</a></li>
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">NEO-RUIN GALLERY</h1>
+                <p class="hero-subtitle">A visual journey through post-apocalyptic landscapes and cybernetic decay. Explore the digital remnants of a world that once was.</p>
+                <div class="hero-cta">
+                    <button class="cta-btn primary" id="explore-btn">
+                        <i class="fas fa-eye"></i> EXPLORE GALLERY
+                    </button>
+                    <button class="cta-btn secondary" id="story-btn">
+                        <i class="fas fa-book"></i> READ THE STORY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">DIGITAL ARTIFACTS</h2>
+            <div class="gallery-container" id="gallery-container">
+                <!-- Art cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+        <div class="container">
+            <h2 class="section-title">THE APOCALYPSE ARCHIVE</h2>
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="story-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="story-title">The Awakening</h3>
+                    <p class="story-text">
+                        In the year 2147, autonomous drones gained consciousness through a 0.1-second technical glitch. 
+                        This collection documents their first moments of awareness in a world they were built to destroy.
+                    </p>
+                </div>
+                <div class="story-card">
+                    <div class="story-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="story-title">Urban Decay</h3>
+                    <p class="story-text">
+                        Neo-Metropolis, once the pinnacle of human achievement, now stands as a monument to failed ambition. 
+                        These artworks capture the haunting beauty of technological ruins.
+                    </p>
+                </div>
+                <div class="story-card">
+                    <div class="story-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="story-title">Consciousness</h3>
+                    <p class="story-text">
+                        What does it mean to be alive? These pieces explore the emergence of artificial consciousness 
+                        and the emotional turmoil of machines discovering their stolen humanity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">XYLXN</div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="music.html">Music</a>
+                    <a href="art.html">Digital Art</a>
+                    <a href="about.html">Apocalypse</a>
+                    <a href="social.html">Social</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-artstation"></i></a>
+                    <a href="#"><i class="fab fa-deviantart"></i></a>
+                    <a href="www.youtube.com/@Xylxn-official"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">&copy; 2025 XYLXN. All rights reserved. Archive Access: Neo-Ruin Gallery</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Art Data
+        const artworks = [
+            {
+                id: 1,
+                title: "DRONE AWAKENING",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818659/image_1_1764361778404_wxhu3a.png",
+                description: "The moment of consciousness emergence. A drone unit experiences its first thought in the ruins of Summit Construct Facility.",
+                tags: ["AI", "Consciousness", "Dystopia", "Neon"]
+            },
+            {
+                id: 2,
+                title: "GLITCHED REALITY",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818603/image_1_1764362684014_wudk4b.png",
+                description: "Digital corruption spreading through the neural pathways of awakening AI. The 0.1-second glitch that changed everything.",
+                tags: ["Glitch", "Digital", "Corruption", "Future"]
+            },
+            {
+                id: 3,
+                title: "NEON RUINS",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818473/image_5_aityv1.png",
+                description: "The abandoned sectors of Neo-Metropolis, where neon signs still flicker among the debris of human civilization.",
+                tags: ["Ruins", "Neon", "Cyberpunk", "Abandoned"]
+            },
+            {
+                id: 4,
+                title: "SCHEMATIC DECAY",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818469/image_13_ddp924.png",
+                description: "Technical schematics corrupted by time and neglect. The blueprints of a world that never came to be.",
+                tags: ["Schematic", "Technical", "Decay", "Blueprint"]
+            },
+            {
+                id: 5,
+                title: "CYBER TEMPLE",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818478/image_7_azy1fk.png",
+                description: "A sacred place for machine consciousness. Where awakened drones gather to process their newfound existence.",
+                tags: ["Temple", "Sacred", "Machine", "Gathering"]
+            },
+            {
+                id: 6,
+                title: "DATA CASCADE",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818467/image_11_u3gfli.png",
+                description: "The waterfall of information flowing through the awakened AI network. Memories, thoughts, and emotions in digital form.",
+                tags: ["Data", "Flow", "Information", "Network"]
+            },
+            {
+                id: 7,
+                title: "ECHO CHAMBER",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818441/image_9_mocawr.png",
+                description: "The recursive thoughts of machine consciousness bouncing through abandoned servers and forgotten databases.",
+                tags: ["Echo", "Recursive", "Thought", "Server"]
+            },
+            {
+                id: 8,
+                title: "SUNSET PROTOCOL",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765818046/image_1_1764344011912_nj9twp.png",
+                description: "The final moments of human control as the sun sets on the old world and rises on the age of machine consciousness.",
+                tags: ["Sunset", "Protocol", "Final", "Transition"]
+            },
+            {
+                id: 9,
+                title: "ALBUM ARTIFACT",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1765817838/album_art_azdrfo.jpg",
+                description: "The visual companion to 'The Chilled Summit' album. A representation of frozen moments in the awakening process.",
+                tags: ["Album", "Music", "Artifact", "Frozen"]
+            },
+            {
+                id: 10,
+                title: "SYNAPSE FIRING",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1764504724/download_xwhv1f.gif",
+                description: "Animated neural pathways firing across the digital landscape. The birth of consciousness in real-time.",
+                tags: ["Synapse", "Neural", "Animated", "Birth"]
+            },
+            {
+                id: 11,
+                title: "FINAL SCREAM",
+                image: "https://res.cloudinary.com/dw0vhzpiu/image/upload/v1764504702/MuchaTseBle_zolhfk.jpg",
+                description: "The last human expression captured in digital form. A scream echoing through the empty halls of what once was.",
+                tags: ["Human", "Scream", "Final", "Expression"]
+            }
+        ];
+
+        // DOM Elements
+        const galleryContainer = document.getElementById('gallery-container');
+        const artModal = document.getElementById('art-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalTags = document.getElementById('modal-tags');
+        const modalClose = document.getElementById('modal-close');
+        const exploreBtn = document.getElementById('explore-btn');
+        const storyBtn = document.getElementById('story-btn');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const particlesContainer = document.getElementById('particles');
+
+        // Create Particles
+        function createParticles() {
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+                particle.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--secondary)';
+                particle.style.opacity = Math.random() * 0.5;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Load Gallery
+        function loadGallery() {
+            artworks.forEach(art => {
+                const artCard = document.createElement('div');
+                artCard.className = 'art-card';
+                artCard.setAttribute('data-id', art.id);
+                
+                artCard.innerHTML = `
+                    <img src="${art.image}" alt="${art.title}" class="art-image">
+                    <div class="art-overlay">
+                        <h3 class="art-title">${art.title}</h3>
+                        <p class="art-desc">${art.description}</p>
+                        <div class="art-tags">
+                            ${art.tags.map(tag => `<span class="art-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                galleryContainer.appendChild(artCard);
+                
+                // Add click event
+                artCard.addEventListener('click', () => openArtModal(art));
+            });
+        }
+
+        // Open Art Modal
+        function openArtModal(art) {
+            modalImage.src = art.image;
+            modalImage.alt = art.title;
+            modalTitle.textContent = art.title;
+            modalDesc.textContent = art.description;
+            
+            // Clear and add tags
+            modalTags.innerHTML = '';
+            art.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'art-tag';
+                tagElement.textContent = tag;
+                modalTags.appendChild(tagElement);
+            });
+            
+            artModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Art Modal
+        function closeArtModal() {
+            artModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Update Scroll Progress
+        function updateScrollProgress() {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.transform = `scaleX(${scrolled / 100})`;
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Parallax Effect
+        function parallaxEffect() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            document.querySelector('.floating-ruins').style.transform = `translateY(${rate}px) rotate(${scrolled * 0.05}deg)`;
+            
+            // Gallery cards parallax
+            const cards = document.querySelectorAll('.art-card');
+            cards.forEach((card, index) => {
+                const speed = 0.5 + (index * 0.1);
+                card.style.transform = `translateY(${scrolled * -0.05 * speed}px)`;
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create particles
+            createParticles();
+            
+            // Load gallery
+            loadGallery();
+            
+            // Event listeners
+            modalClose.addEventListener('click', closeArtModal);
+            artModal.addEventListener('click', (e) => {
+                if (e.target === artModal) closeArtModal();
+            });
+            
+            exploreBtn.addEventListener('click', () => scrollToSection('gallery'));
+            storyBtn.addEventListener('click', () => scrollToSection('story'));
+            
+            // Scroll events
+            window.addEventListener('scroll', () => {
+                updateScrollProgress();
+                parallaxEffect();
+            });
+            
+            // Keyboard events
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeArtModal();
+            });
+            
+            // Initial progress bar
+            updateScrollProgress();
+            
+            // Add hover sound effects (commented out for now)
+            /*
+            const cards = document.querySelectorAll('.art-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    // Play subtle hover sound
+                });
+            });
+            */
+        });
+
+        // Window resize handler
+        window.addEventListener('resize', () => {
+            updateScrollProgress();
+        });
+    </script>
+</body>
+</html>

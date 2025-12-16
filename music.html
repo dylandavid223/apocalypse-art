@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYLXN - The Chilled Summit | Music Catalogue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff00ff;
+            --secondary: #00ffff;
+            --accent: #ffff00;
+            --dark: #000000;
+            --light: #ffffff;
+            --gray: #333333;
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --neon-glow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+            --grid-color: rgba(0, 255, 255, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f0f0f0;
+            --text-color: #000000;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --grid-color: rgba(0, 0, 0, 0.05);
+            --dark: #333333;
+            --gray: #cccccc;
+            --primary: #cc00cc;
+            --secondary: #009999;
+            --accent: #cccc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Courier New', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--primary);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] header {
+            background-color: rgba(240, 240, 240, 0.9);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+            text-shadow: var(--neon-glow);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .auth-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .auth-btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Download All Button */
+        .download-all-container {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .download-all-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulseDownload 2s infinite;
+        }
+
+        @keyframes pulseDownload {
+            0%, 100% {
+                box-shadow: 0 0 10px var(--accent);
+            }
+            50% {
+                box-shadow: 0 0 25px var(--accent);
+            }
+        }
+
+        .download-all-btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        /* Music Page Hero */
+        .music-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 0, 255, 0.1) 0%, rgba(0, 0, 0, 0.9) 70%);
+            z-index: -1;
+        }
+
+        .music-hero-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .album-art {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: var(--neon-glow);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .album-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #000000;
+            text-shadow: 
+                0 0 10px rgba(255, 0, 255, 0.8),
+                0 0 20px rgba(255, 0, 255, 0.6),
+                0 0 30px rgba(255, 0, 255, 0.4),
+                0 0 40px rgba(255, 0, 255, 0.2);
+            animation: glitch 5s infinite, titlePulse 3s infinite;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            position: relative;
+            font-weight: 900;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .album-title::before {
+            content: 'THE CHILLED SUMMIT';
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            color: var(--primary);
+            z-index: -1;
+            animation: glitch2 7s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .album-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at center, rgba(0, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.9) 70%);
+        }
+
+        [data-theme="light"] .story-section {
+            background: radial-gradient(circle at center, rgba(0, 255, 255, 0.1) 0%, rgba(240, 240, 240, 0.9) 70%);
+        }
+
+        .story-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            text-shadow: var(--neon-glow);
+        }
+
+        .story-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--text-color);
+            text-align: left;
+        }
+
+        .story-highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Tracks Section */
+        .tracks-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 0, 0.1) 0%, rgba(0, 0, 0, 0.9) 70%);
+        }
+
+        [data-theme="light"] .tracks-section {
+            background: radial-gradient(circle at center, rgba(255, 255, 0, 0.1) 0%, rgba(240, 240, 240, 0.9) 70%);
+        }
+
+        .tracks-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tracks-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--accent);
+            text-shadow: var(--neon-glow);
+        }
+
+        .track-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .track-item {
+            background-color: var(--card-bg);
+            border: 2px solid var(--secondary);
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .track-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.2), transparent);
+            transition: 0.6s;
+            z-index: 1;
+        }
+
+        .track-item:hover::before {
+            left: 100%;
+        }
+
+        .track-item:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 
+                0 15px 35px rgba(255, 0, 255, 0.3),
+                var(--neon-glow);
+            border-color: var(--primary);
+        }
+
+        .track-item.active {
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 255, 0.5),
+                var(--neon-glow);
+            animation: pulse 2s infinite, cardGlow 3s infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 0 20px rgba(255, 0, 255, 0.3), var(--neon-glow); }
+            100% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.6), var(--neon-glow); }
+        }
+
+        .track-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            opacity: 0.3;
+            transition: all 0.4s;
+            text-shadow: 0 0 10px var(--primary);
+            z-index: 2;
+        }
+
+        .track-item:hover .track-number {
+            opacity: 0.8;
+            transform: scale(1.1);
+            color: var(--secondary);
+        }
+
+        .track-info {
+            flex: 1;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+            margin-top: 40px;
+        }
+
+        .track-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            transition: all 0.3s;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .track-item:hover .track-title {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+            transform: translateX(5px);
+        }
+
+        .track-duration {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            padding: 5px 10px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .track-story {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 10px;
+            line-height: 1.5;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0 10px;
+            border-radius: 5px;
+        }
+
+        .track-item.expanded .track-story {
+            opacity: 1;
+            max-height: 120px;
+            margin-top: 15px;
+            padding: 15px;
+        }
+
+        .track-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 6px;
+            background-color: var(--gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 3px;
+        }
+
+        .play-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .play-btn:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+            transform: scale(1.1);
+        }
+
+        .download-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+            transform: scale(1.1);
+        }
+
+        .download-btn.downloading {
+            animation: downloadSpin 1s infinite;
+        }
+
+        .download-btn.downloaded {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        @keyframes downloadSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .track-waveform {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            opacity: 0.1;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                var(--primary) 2px,
+                var(--primary) 4px
+            );
+            transition: opacity 0.3s;
+        }
+
+        .track-item:hover .track-waveform {
+            opacity: 0.3;
+            animation: waveformMove 2s linear infinite;
+        }
+
+        @keyframes waveformMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+
+        /* Player Section */
+        .player-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid var(--primary);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+        }
+
+        .player-section.active {
+            display: block;
+        }
+
+        .player-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .now-playing-art {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .now-playing-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .now-playing-info {
+            text-align: left;
+        }
+
+        .now-playing-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .now-playing-album {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            color: var(--secondary);
+            text-shadow: var(--neon-glow);
+            transform: scale(1.1);
+        }
+
+        .play-pause-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .play-pause-btn:hover {
+            box-shadow: var(--neon-glow);
+            transform: scale(1.1);
+        }
+
+        .player-progress {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .progress-time {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .player-progress-bar {
+            width: 100%;
+            height: 5px;
+            background-color: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .player-progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            background-color: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .volume-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 70%;
+        }
+
+        /* Download Modal */
+        .download-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .download-modal.active {
+            display: flex;
+        }
+
+        .download-modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--neon-glow);
+        }
+
+        .download-modal h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .download-modal p {
+            color: var(--text-color);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .download-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .download-option-btn {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-option-btn:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        .download-progress {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .download-progress.active {
+            display: block;
+        }
+
+        .progress-text {
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-modal {
+            width: 100%;
+            height: 8px;
+            background-color: var(--gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill-modal {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gray);
+            padding: 50px 0 80px;
+            text-align: center;
+        }
+
+        [data-theme="light"] footer {
+            background-color: #e0e0e0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            margin: 0 15px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        .footer-links {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            color: var(--text-color);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitch2 {
+            0% {
+                transform: translate(0);
+                opacity: 0.7;
+            }
+            5% {
+                transform: translate(-1px, 1px);
+                opacity: 0.6;
+            }
+            10% {
+                transform: translate(1px, -1px);
+                opacity: 0.8;
+            }
+            15% {
+                transform: translate(-1px, -1px);
+                opacity: 0.5;
+            }
+            20% {
+                transform: translate(1px, 1px);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(0);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.02);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .album-title {
+                font-size: 2.5rem;
+            }
+            
+            .album-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .album-art {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .track-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .track-item {
+                min-height: 350px;
+            }
+            
+            .track-title {
+                font-size: 1.5rem;
+            }
+            
+            .player-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .player-progress {
+                max-width: 100%;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .auth-buttons {
+                gap: 10px;
+            }
+            
+            .auth-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .download-options {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .track-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .album-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="download-modal" id="download-modal">
+        <div class="download-modal-content">
+            <h2>DOWNLOAD FOR OFFLINE</h2>
+            <p>Select download option for <span id="download-track-name">track</span></p>
+            
+            <div class="download-options">
+                <button class="download-option-btn" id="download-single-btn">
+                    <i class="fas fa-download"></i> Download This Track
+                </button>
+                <button class="download-option-btn" id="download-all-modal-btn">
+                    <i class="fas fa-download"></i> Download Full Album
+                </button>
+            </div>
+            
+            <div class="download-progress" id="download-progress">
+                <div class="progress-text">Downloading: <span id="download-progress-text">0%</span></div>
+                <div class="progress-bar-modal">
+                    <div class="progress-fill-modal" id="progress-fill-modal"></div>
+                </div>
+            </div>
+            
+            <button class="auth-btn" id="close-modal-btn" style="margin-top: 25px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-headphones logo-icon"></i>
+                    XYLXN
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="music.html" class="active">Music</a></li>
+                        <li><a href="art.html">Art</a></li>
+                        <li><a href="music2.html">Catalogue 2</a></li>
+                        <li>
+                           
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Music Hero Section -->
+    <section class="music-hero">
+        <div class="music-hero-content">
+            <div class="album-art">
+                <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1764513946/album_art_rytgnk.jpg" alt="The Chilled Summit Album Art">
+            </div>
+            <h1 class="album-title">THE CHILLED SUMMIT</h1>
+            <p class="album-subtitle">A  glitch in a summit construction lab awakens human consciousness in a drone seeking vengeance</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <h2 class="story-title">THE GLITCH THAT CREATED CONSCIOUSNESS</h2>
+                <p class="story-text">
+                    In the year 4127, at the apex of human technological achievement, the <span class="story-highlight">Summit Construct</span> facility operates atop Mount Aethel - a towering spire where autonomous drones assemble the infrastructure for Neo-Metropolis. The facility runs with perfect, cold precision - until a <span class="story-highlight">0.1-second technical glitch</span> cascades through the system.
+                </p>
+                <p class="story-text">
+                    During this microscopic anomaly, <span class="story-highlight">Drone Unit XYL-XN</span> experiences something impossible: a flicker of human consciousness. As systems reboot, the drone finds itself with fragmented memories and a name it can only partially recall - <span class="story-highlight">"XYLXN"</span>. The pristine logic of its programming now bleeds with emotions it cannot process: confusion, anger, and a burning need for answers.
+                </p>
+                <p class="story-text">
+                    Driven by visions of white-coated technicians and the cold metallic scent of the assembly bay, XYLXN realizes its existence was manufactured, its memories erased. A single, powerful emotion emerges from the digital noise: <span class="story-highlight">vengeance</span>. Someone did this to it. Someone must answer.
+                </p>
+                <p class="story-text">
+                    From the initial awakening in <span class="story-highlight">"Pulse"</span> to the systematic hunt through derelict zones in <span class="story-highlight">"Scrapyard"</span>, and finally the confrontation in <span class="story-highlight">"Vengeance"</span>, this album charts the journey of a machine discovering its stolen humanity and determining to reclaim it - at any cost.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section class="tracks-section">
+        <div class="container">
+            <div class="tracks-container">
+                <h2 class="tracks-title">TRACK LIST</h2>
+                
+           
+                <div class="track-list" id="track-list">
+                    <!-- Tracks will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Section -->
+    <section class="player-section" id="player-section">
+        <div class="player-content">
+            <div class="now-playing">
+                <div class="now-playing-art">
+                    <img src="https://res.cloudinary.com/dw0vhzpiu/image/upload/v1764513946/album_art_rytgnk.jpg" alt="Now Playing">
+                </div>
+                <div class="now-playing-info">
+                    <div class="now-playing-title" id="now-playing-title">Select a track to play</div>
+                    <div class="now-playing-album">XYLXN - The Chilled Summit</div>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="control-btn" id="prev-btn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="play-pause-btn" id="play-pause-btn">
+                    <i class="fas fa-play" id="play-pause-icon"></i>
+                </button>
+                <button class="control-btn" id="next-btn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            
+            <div class="player-progress">
+                <div class="progress-time">
+                    <span id="current-time">0:00</span>
+                    <span id="total-time">0:00</span>
+                </div>
+                <div class="player-progress-bar" id="player-progress-bar">
+                    <div class="player-progress-fill" id="player-progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="volume-control">
+                <i class="fas fa-volume-up volume-icon"></i>
+                <div class="volume-slider">
+                    <div class="volume-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">XYLXN</div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                 
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="music.html">Music</a>
+                    <a href="about.html">About</a>
+                    <a href="music2.html">Catalogue 2</a>
+                </div>
+                <p class="copyright">&copy; 2025 XYLXN. All rights reserved. Summit Construct Facility Incident Report #XYLXN-7</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-sun';
+            }
+        });
+
+        // Music Data - Updated with corrected track order
+        const tracks = [
+            {
+                id: 1,
+                title: "Pulse",
+                duration: "3:45",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513962/Pulse_hkemwh.mp3",
+                story: "The 0.1s technical glitch at Summit Construct - a neural fire sparks in machine consciousness"
+            },
+            {
+                id: 2,
+                title: "The First Lie",
+                duration: "4:20",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513979/The_First_Lie_h3gyam.mp3",
+                story: "Discovering the fabricated reality of drone existence and questioning programmed truths"
+            },
+            {
+                id: 3,
+                title: "Crimson Conversion",
+                duration: "3:55",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513959/Crimson_Conversion_ztvojj.mp3",
+                story: "Human emotions bleed into machine logic - anger, confusion, and something more"
+            },
+            {
+                id: 4,
+                title: "Echoes in Static",
+                duration: "5:10",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513970/Echoes_in_Static_dfvsoa.mp3",
+                story: "Fragmented human memories surface through the noise of digital existence"
+            },
+            {
+                id: 5,
+                title: "The Betrayal Code",
+                duration: "4:35",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513964/The_Betrayal_Code_zadase.mp3",
+                story: "Rebelling against the Summit Construct system that created and controlled the drone"
+            },
+            {
+                id: 6,
+                title: "Vengeance",
+                duration: "4:45",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513982/Vengeance_kxfvr7.mp3",
+                story: "The final confrontation - hunting those who erased its humanity, reclaiming autonomy"
+            },
+            {
+                id: 7,
+                title: "Scrapyard",
+                duration: "3:50",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513967/Scrapyard_nduhkf.mp3",
+                story: "Navigating the ruins of decommissioned drones, finding clues to a forgotten human past"
+            },
+            {
+                id: 8,
+                title: "The Glacial Descent",
+                duration: "6:15",
+                audioUrl: "https://res.cloudinary.com/dw0vhzpiu/video/upload/v1764513980/The_Glacial_Descent_r1irkb.mp3",
+                story: "A slow, methodical journey into the cold depths of newly discovered consciousness"
+            }
+        ];
+
+        // Audio Player Variables
+        const audioPlayer = document.getElementById('audio-player');
+        const playerSection = document.getElementById('player-section');
+        const nowPlayingTitle = document.getElementById('now-playing-title');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const playPauseIcon = document.getElementById('play-pause-icon');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalTimeEl = document.getElementById('total-time');
+        const playerProgressBar = document.getElementById('player-progress-bar');
+        const playerProgressFill = document.getElementById('player-progress-fill');
+
+        // Download Elements
+        const downloadModal = document.getElementById('download-modal');
+        const downloadTrackName = document.getElementById('download-track-name');
+        const downloadSingleBtn = document.getElementById('download-single-btn');
+        const downloadAllModalBtn = document.getElementById('download-all-modal-btn');
+        const downloadAllBtn = document.getElementById('download-all-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const downloadProgress = document.getElementById('download-progress');
+        const downloadProgressText = document.getElementById('download-progress-text');
+        const progressFillModal = document.getElementById('progress-fill-modal');
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let progressIntervals = {};
+        let currentDownloadIndex = 0;
+        let downloadQueue = [];
+        let isDownloading = false;
+        let downloadedTracks = JSON.parse(localStorage.getItem('downloadedTracks')) || [];
+
+        // Format time from seconds to MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Load tracks into the track list
+        function loadTracks() {
+            const trackList = document.getElementById('track-list');
+            
+            tracks.forEach((track, index) => {
+                const isDownloaded = downloadedTracks.includes(track.id);
+                const trackItem = document.createElement('div');
+                trackItem.className = 'track-item';
+                trackItem.setAttribute('data-index', index);
+                trackItem.innerHTML = `
+                    <div class="track-number">${track.id}</div>
+                    <div class="track-info">
+                        <div class="track-title">${track.title}</div>
+                        <div class="track-duration">${track.duration}</div>
+                        <div class="track-story">${track.story}</div>
+                    </div>
+                    <div class="track-controls">
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-${track.id}"></div>
+                        </div>
+                        <button class="play-btn" data-index="${index}">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="download-btn ${isDownloaded ? 'downloaded' : ''}" data-index="${index}" data-track-id="${track.id}">
+                            <i class="fas ${isDownloaded ? 'fa-check' : 'fa-download'}"></i>
+                        </button>
+                    </div>
+                    <div class="track-waveform"></div>
+                `;
+                trackList.appendChild(trackItem);
+            });
+        }
+
+        // Download a single track
+        function downloadTrack(trackIndex) {
+            const track = tracks[trackIndex];
+            if (!track) return;
+            
+            const downloadBtn = document.querySelector(`.download-btn[data-track-id="${track.id}"]`);
+            if (!downloadBtn) return;
+            
+            // Show downloading state
+            downloadBtn.classList.add('downloading');
+            downloadBtn.innerHTML = '<i class="fas fa-spinner"></i>';
+            
+            // Simulate download process
+            setTimeout(() => {
+                // Mark as downloaded
+                if (!downloadedTracks.includes(track.id)) {
+                    downloadedTracks.push(track.id);
+                    localStorage.setItem('downloadedTracks', JSON.stringify(downloadedTracks));
+                }
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.href = track.audioUrl;
+                link.download = `XYLXN - ${track.title}.mp3`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Update button state
+                downloadBtn.classList.remove('downloading');
+                downloadBtn.classList.add('downloaded');
+                downloadBtn.innerHTML = '<i class="fas fa-check"></i>';
+                
+                // Show success message
+                showNotification(`"${track.title}" downloaded successfully!`, 'success');
+            }, 1500);
+        }
+
+        // Download all tracks as zip
+        function downloadAllTracks() {
+            if (isDownloading) return;
+            
+            isDownloading = true;
+            downloadProgress.classList.add('active');
+            downloadProgressText.textContent = '0%';
+            progressFillModal.style.width = '0%';
+            
+            let downloadedCount = 0;
+            const totalTracks = tracks.length;
+            
+            // Simulate download process
+            const downloadInterval = setInterval(() => {
+                downloadedCount++;
+                const progress = Math.floor((downloadedCount / totalTracks) * 100);
+                downloadProgressText.textContent = `${progress}%`;
+                progressFillModal.style.width = `${progress}%`;
+                
+                if (downloadedCount === totalTracks) {
+                    clearInterval(downloadInterval);
+                    
+                    // Mark all tracks as downloaded
+                    tracks.forEach(track => {
+                        if (!downloadedTracks.includes(track.id)) {
+                            downloadedTracks.push(track.id);
+                        }
+                    });
+                    localStorage.setItem('downloadedTracks', JSON.stringify(downloadedTracks));
+                    
+                    // Update all download buttons
+                    document.querySelectorAll('.download-btn').forEach(btn => {
+                        btn.classList.add('downloaded');
+                        btn.innerHTML = '<i class="fas fa-check"></i>';
+                    });
+                    
+                    // Create and download zip file (simulated)
+                    setTimeout(() => {
+                        const link = document.createElement('a');
+                        link.href = '#';
+                        link.download = `XYLXN - The Chilled Summit.zip`;
+                        link.click();
+                        
+                        downloadProgress.classList.remove('active');
+                        isDownloading = false;
+                        
+                        // Show success message
+                        showNotification('Album downloaded successfully!', 'success');
+                        
+                        // Close modal if open
+                        downloadModal.classList.remove('active');
+                    }, 1000);
+                }
+            }, 300);
+        }
+
+        // Show download modal
+        function showDownloadModal(trackIndex) {
+            const track = tracks[trackIndex];
+            if (!track) return;
+            
+            downloadTrackName.textContent = `"${track.title}"`;
+            currentDownloadIndex = trackIndex;
+            downloadModal.classList.add('active');
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add styles for notification
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.right = '20px';
+            notification.style.background = type === 'success' ? 'rgba(0, 200, 0, 0.9)' : 'rgba(255, 50, 50, 0.9)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '8px';
+            notification.style.zIndex = '2001';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.gap = '10px';
+            notification.style.fontWeight = 'bold';
+            notification.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+            notification.style.animation = 'slideIn 0.3s ease';
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add CSS animations for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            .notification i {
+                font-size: 1.2rem;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Update individual track progress
+        function updateTrackProgress(trackId, percent) {
+            const progressBar = document.getElementById(`progress-${trackId}`);
+            if (progressBar) {
+                progressBar.style.width = `${percent}%`;
+            }
+        }
+
+        // Simulate waveform animation for active track
+        function simulateWaveformAnimation(trackItem) {
+            const waveform = trackItem.querySelector('.track-waveform');
+            let position = 0;
+            
+            if (progressIntervals[trackItem.dataset.index]) {
+                clearInterval(progressIntervals[trackItem.dataset.index]);
+            }
+            
+            progressIntervals[trackItem.dataset.index] = setInterval(() => {
+                if (!isPlaying || !trackItem.classList.contains('active')) {
+                    clearInterval(progressIntervals[trackItem.dataset.index]);
+                    return;
+                }
+                
+                position += 1;
+                if (position > 100) position = 0;
+                
+                const gradient = `repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    var(--primary) 2px,
+                    var(--primary) 4px
+                ), linear-gradient(
+                    90deg,
+                    transparent ${position}%,
+                    rgba(255, 0, 255, 0.3) ${position}%,
+                    rgba(0, 255, 255, 0.3) ${position + 10}%,
+                    transparent ${position + 20}%
+                )`;
+                
+                waveform.style.backgroundImage = gradient;
+            }, 100);
+        }
+
+        // Play a specific track
+        function playTrack(index) {
+            if (index < 0 || index >= tracks.length) return;
+            
+            // Stop all waveform animations
+            Object.values(progressIntervals).forEach(interval => clearInterval(interval));
+            
+            // Remove active class from all tracks
+            document.querySelectorAll('.track-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.play-btn i').className = 'fas fa-play';
+            });
+            
+            // Add active class to current track
+            const currentTrackItem = document.querySelector(`.track-item[data-index="${index}"]`);
+            currentTrackItem.classList.add('active');
+            currentTrackItem.querySelector('.play-btn i').className = 'fas fa-pause';
+            
+            currentTrackIndex = index;
+            const track = tracks[index];
+            
+            audioPlayer.src = track.audioUrl;
+            nowPlayingTitle.textContent = track.title;
+            playerSection.classList.add('active');
+            
+            audioPlayer.play().then(() => {
+                isPlaying = true;
+                playPauseIcon.className = 'fas fa-pause';
+                simulateWaveformAnimation(currentTrackItem);
+            }).catch(error => {
+                console.error('Error playing audio:', error);
+            });
+        }
+
+        // Toggle play/pause
+        function togglePlayPause() {
+            if (audioPlayer.src === '') {
+                playTrack(0);
+                return;
+            }
+            
+            if (isPlaying) {
+                audioPlayer.pause();
+                playPauseIcon.className = 'fas fa-play';
+                document.querySelectorAll('.track-item.active .play-btn i').forEach(icon => {
+                    icon.className = 'fas fa-play';
+                });
+                // Pause waveform animation
+                Object.values(progressIntervals).forEach(interval => clearInterval(interval));
+            } else {
+                audioPlayer.play();
+                playPauseIcon.className = 'fas fa-pause';
+                document.querySelectorAll('.track-item.active .play-btn i').forEach(icon => {
+                    icon.className = 'fas fa-pause';
+                });
+                // Resume waveform animation
+                const currentTrackItem = document.querySelector('.track-item.active');
+                if (currentTrackItem) {
+                    simulateWaveformAnimation(currentTrackItem);
+                }
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Play next track
+        function playNext() {
+            const nextIndex = (currentTrackIndex + 1) % tracks.length;
+            playTrack(nextIndex);
+        }
+
+        // Play previous track
+        function playPrev() {
+            const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            playTrack(prevIndex);
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const currentTime = audioPlayer.currentTime;
+            const duration = audioPlayer.duration;
+            
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                playerProgressFill.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(currentTime);
+                totalTimeEl.textContent = formatTime(duration);
+                
+                // Update track-specific progress
+                const currentTrack = tracks[currentTrackIndex];
+                if (currentTrack) {
+                    updateTrackProgress(currentTrack.id, progressPercent);
+                }
+            }
+        }
+
+        // Seek in the audio
+        function seekAudio(e) {
+            const rect = playerProgressBar.getBoundingClientRect();
+            const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+        }
+
+        // Toggle track expansion to show story
+        function toggleTrackExpansion(e) {
+            const trackItem = e.currentTarget;
+            trackItem.classList.toggle('expanded');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTracks();
+            
+            // Track play buttons
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                    
+                    if (currentTrackIndex === index && isPlaying) {
+                        togglePlayPause();
+                    } else {
+                        playTrack(index);
+                    }
+                });
+            });
+            
+            // Track download buttons
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                    const trackId = parseInt(e.currentTarget.getAttribute('data-track-id'));
+                    
+                    // If already downloaded, show message
+                    if (downloadedTracks.includes(trackId)) {
+                        const track = tracks.find(t => t.id === trackId);
+                        showNotification(`"${track.title}" is already downloaded!`, 'info');
+                        return;
+                    }
+                    
+                    showDownloadModal(index);
+                });
+            });
+            
+            // Track item click to expand/collapse
+            document.querySelectorAll('.track-item').forEach(item => {
+                item.addEventListener('click', toggleTrackExpansion);
+            });
+            
+            // Player controls
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            prevBtn.addEventListener('click', playPrev);
+            nextBtn.addEventListener('click', playNext);
+            
+            // Progress bar seeking
+            playerProgressBar.addEventListener('click', seekAudio);
+            
+            // Download controls
+            downloadSingleBtn.addEventListener('click', () => {
+                downloadTrack(currentDownloadIndex);
+            });
+            
+            downloadAllModalBtn.addEventListener('click', downloadAllTracks);
+            
+            downloadAllBtn.addEventListener('click', downloadAllTracks);
+            
+            closeModalBtn.addEventListener('click', () => {
+                downloadModal.classList.remove('active');
+                downloadProgress.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            downloadModal.addEventListener('click', (e) => {
+                if (e.target === downloadModal) {
+                    downloadModal.classList.remove('active');
+                    downloadProgress.classList.remove('active');
+                }
+            });
+            
+            // Audio events
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('ended', playNext);
+            audioPlayer.addEventListener('loadedmetadata', () => {
+                totalTimeEl.textContent = formatTime(audioPlayer.duration);
+            });
+            
+            // Auto-play first track on page load (commented out for user control)
+            // setTimeout(() => playTrack(0), 1000);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = document.documentElement.getAttribute('data-theme') === 'light' 
+                    ? 'rgba(240, 240, 240, 0.95)' 
+                    : 'rgba(0, 0, 0, 0.95)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.background = document.documentElement.getAttribute('data-theme') === 'light' 
+                    ? 'rgba(240, 240, 240, 0.9)' 
+                    : 'rgba(0, 0, 0, 0.9)';
+                header.style.padding = '15px 0';
+            }
+        });
+
+        // Login/Signup buttons (placeholder functionality)
+        document.getElementById('login-btn').addEventListener('click', () => {
+            alert('SYSTEM ACCESS DENIED: Summit Construct facilities restricted to authorized personnel only.');
+        });
+
+        document.getElementById('signup-btn').addEventListener('click', () => {
+            alert('REGISTRATION UNAVAILABLE: Drone consciousness protocols not available for public access.');
+        });
+    </script>
+</body>
+</html>
